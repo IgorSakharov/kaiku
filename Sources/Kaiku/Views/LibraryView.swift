@@ -127,6 +127,7 @@ struct LibraryView: View {
         }
         .safeAreaInset(edge: .top, spacing: 0) {
             VStack(spacing: 0) {
+                ProfilePicker()
                 VStack(spacing: 1) {
                     MainSidebarButton(title: "Calls", symbol: "phone.fill", selected: mode == .call) { mode = .call }
                     MainSidebarButton(title: "Chat", symbol: "bubble.left.and.text.bubble.right.fill", selected: mode == .chat) {
@@ -207,13 +208,13 @@ struct LibraryView: View {
             if nav.showingSettings {
                 SettingsSidebarView()
             } else {
-                sidebar
+                ProfileSidebarSwitch { sidebar }
             }
         } detail: {
             if nav.showingSettings {
                 SettingsDetailView()
             } else {
-                detailColumn
+                ProfileDetailSwitch { detailColumn }
             }
         }
         .navigationTitle("Kaiku")
@@ -1139,7 +1140,7 @@ private struct CompactLabelStyle: LabelStyle {
 
 /// The speaker turns, set as a reading column. While the call plays, the word being said is
 /// highlighted (or the phrase, when the provider gave no word times); double-click one to play from there.
-private struct TranscriptLinesView: View {
+struct TranscriptLinesView: View {
     let lines: [PlaybackLine]
     let player: AudioPlayerModel
     let search: String
@@ -1407,7 +1408,7 @@ final class AudioPlayerModel: ObservableObject {
     }
 }
 
-private struct PlayerCard: View {
+struct PlayerCard: View {
     @ObservedObject var player: AudioPlayerModel
     var bookmarks: [Bookmark] = []
     @State private var spaceMonitor: Any?
